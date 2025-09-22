@@ -11,7 +11,7 @@ from shopify_ai.data.load_shopify_dataset import load_shopify_dataset
 from shopify_ai.models.product_cnn import create_product_cnn, train_product_cnn, predict_classes as predict_products
 
 
-MODULE = "fashion"   # change to "shopify" to run Module 2
+MODULE = "shopify"   # change to "shopify" to run Module 2
 
 
 if MODULE == "fashion":
