@@ -1,4 +1,10 @@
 from tensorflow.keras import layers, models
+import numpy as np
+
+def predict_classes(model, images):
+    predictions = model.predict(images)
+    predicted_classes = np.argmax(predictions, axis=1)
+    return predicted_classes
 
 def create_cnn_model():
     model = models.Sequential([
