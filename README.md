@@ -1,15 +1,15 @@
-Shopify AI — README
+# Shopify AI — README
 
 A small, modular project that builds an AI workflow to help run a Shopify-style business.
 It started as a Fashion-MNIST CNN demo (Module 1) and grew into a four-module system that you can run independently or together:
 
-Module 1 — Fashion MNIST: sample CNN for 28×28 grayscale images (fast experiment / baseline).
+# Module 1 — Fashion MNIST: sample CNN for 28×28 grayscale images (fast experiment / baseline).
 
-Module 2 — Shopify Image Classifier: train a CNN on product images (train/validation folders).
+# Module 2 — Shopify Image Classifier: train a CNN on product images (train/validation folders).
 
-Module 3 — Price Predictor: lightweight model that learns price from product features / CSV.
+# Module 3 — Price Predictor: lightweight model that learns price from product features / CSV.
 
-Module 4 — Competitor Scraper: Selenium/BeautifulSoup scraper (multi-site) that collects competitor product names + prices and writes to CSV.
+# Module 4 — Competitor Scraper: Selenium/BeautifulSoup scraper (multi-site) that collects competitor product names + prices and writes to CSV.
 
 Quick status (what you already have)
 
@@ -44,7 +44,7 @@ dataset/ # optional local product images (train/val)
 train/...
 validation/...
 
-Requirements & versions (recommended)
+# Requirements & versions (recommended)
 
 Python: 3.11 recommended (3.10 also fine). TensorFlow historically required specific Python versions; recent TF releases added 3.11 support.
 Stack Overflow
@@ -99,13 +99,13 @@ shopify → runs Module 2 + Module 4 scraper (image classifier + scrape competit
 
 shopify_price → runs Module 2 + Module 4 + Module 3 (runs price-predictor training/prediction).
 
-Examples:
+# Examples:
 
-# from project root
+from project root
 
 python main.py
 
-# edit main.py to change MODULE or run copies with env var/args (if you prefer)
+edit main.py to change MODULE or run copies with env var/args (if you prefer)
 
 Notes:
 
