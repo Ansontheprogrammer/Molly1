@@ -18,7 +18,6 @@ from shopify_ai.pricing.scrape_competitors import get_competitor_prices
 
 MODULE = "shopify"  # options: "fashion", "shopify", "shopify_price"
 
-# ---------- Module 1: Fashion MNIST ----------
 if MODULE == "fashion":
     MODEL_PATH = 'shopify_ai/models/fashion_mnist_cnn.h5'
     (train_images, train_labels), (test_images, test_labels) = load_fashion_mnist()
@@ -64,11 +63,9 @@ elif MODULE in ["shopify", "shopify_price"]:
 
     predictions = predict_products(model, val_ds)
     print("Predictions on validation set:", predictions[:10])
-
     # ---------------- Module 4: Scrape competitor prices ----------------
     competitor_prices = get_competitor_prices()
     print("Live competitor pricing data:", competitor_prices)
-    print("Predictions on validation set:", predictions[:10])
 
     # ---------- Module 3: Price Predictor ----------
     if MODULE == "shopify_price":
