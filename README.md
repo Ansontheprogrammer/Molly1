@@ -73,8 +73,7 @@ Create & activate a venv:
 
 python -m venv .venv
 source .venv/bin/activate # macOS / Linux
-
-# .venv\Scripts\activate # Windows (PowerShell/CMD)
+.venv\Scripts\activate # Windows (PowerShell/CMD)
 
 Install core deps:
 
