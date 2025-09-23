@@ -5,15 +5,20 @@ from tensorflow.keras.models import load_model
 # Module 1 (Fashion MNIST)
 from shopify_ai.data.load_dataset import load_fashion_mnist, plot_samples
 from shopify_ai.models.cnn_model import create_cnn_model, train_model, predict_classes
-
 # Module 2 (Shopify dataset)
 from shopify_ai.data.load_shopify_dataset import load_shopify_dataset
+from shopify_ai.data.load_shopify_price_data import load_shopify_features
 from shopify_ai.models.product_cnn import create_product_cnn, train_product_cnn, predict_classes as predict_products
 
+# Module 3 (Price Predictor)
+from shopify_ai.models.price_predictor import create_price_model, train_price_model
 
-MODULE = "shopify"   # change to "shopify" to run Module 2
+# Module 4: Competitor Pricing Scraper
+from shopify_ai.pricing.scrape_competitors import get_competitor_prices
 
+MODULE = "shopify"  # options: "fashion", "shopify", "shopify_price"
 
+# ---------- Module 1: Fashion MNIST ----------
 if MODULE == "fashion":
     MODEL_PATH = 'shopify_ai/models/fashion_mnist_cnn.h5'
     (train_images, train_labels), (test_images, test_labels) = load_fashion_mnist()
@@ -29,7 +34,6 @@ if MODULE == "fashion":
         print(f"Model trained and saved to {MODEL_PATH}")
 
     predicted_classes = predict_classes(model, test_images)
-
     class_names = ['T-shirt/top', 'Trouser', 'Pullover', 'Dress', 'Coat',
                    'Sandal', 'Shirt', 'Sneaker', 'Bag', 'Ankle boot']
 
@@ -42,7 +46,8 @@ if MODULE == "fashion":
     plt.show()
 
 
-elif MODULE == "shopify":
+# ---------- Module 2: Shopify Image CNN ----------
+elif MODULE in ["shopify", "shopify_price"]:
     MODEL_PATH = 'shopify_ai/models/shopify_cnn.h5'
     train_ds, val_ds = load_shopify_dataset()
     print("Train batches:", len(train_ds))
@@ -59,3 +64,29 @@ elif MODULE == "shopify":
 
     predictions = predict_products(model, val_ds)
     print("Predictions on validation set:", predictions[:10])
+
+    # ---------------- Module 4: Scrape competitor prices ----------------
+    competitor_prices = get_competitor_prices()
+    print("Live competitor pricing data:", competitor_prices)
+    print("Predictions on validation set:", predictions[:10])
+
+    # ---------- Module 3: Price Predictor ----------
+    if MODULE == "shopify_price":
+        print("Loading shopify price...")
+        PRICE_MODEL_PATH = 'shopify_ai/models/price_predictor.h5'
+        X_train, y_train, X_val, y_val = load_shopify_features()
+
+        if os.path.exists(PRICE_MODEL_PATH):
+            price_model = load_model(PRICE_MODEL_PATH)
+            print("Loaded existing price predictor model.")
+        else:
+            input_dim = X_train.shape[1]
+            price_model = create_price_model(input_dim)
+            train_price_model(price_model, X_train, y_train, X_val, y_val)
+            price_model.save(PRICE_MODEL_PATH)
+            print(f"Price predictor model trained and saved to {PRICE_MODEL_PATH}")
+
+        sample_X = X_val[:5]
+        predicted_prices = price_model.predict(sample_X)
+        
+        print("Predicted prices for sample products:", predicted_prices.flatten())

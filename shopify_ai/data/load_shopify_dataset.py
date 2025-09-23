@@ -1,5 +1,8 @@
 import tensorflow as tf
 from pathlib import Path
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
 
 BASE_DIR = Path(__file__).parent.parent  # points to shopify_ai/
 DATASET_DIR = BASE_DIR / "dataset"       # shopify_ai/dataset
