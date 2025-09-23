@@ -1,1 +1,4 @@
 __pycache__/
+/shopify_ai/dataset/train/*
+/shopify_ai/dataset/validation/*
+/shopify_ai/models/
